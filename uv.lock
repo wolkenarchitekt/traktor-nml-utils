@@ -822,7 +822,7 @@ wheels = [
 
 [[package]]
 name = "traktor-nml-utils"
-version = "4.1.0"
+version = "5.0.0"
 source = { editable = "." }
 dependencies = [
     { name = "typer" },
