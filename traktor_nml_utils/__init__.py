@@ -62,7 +62,7 @@ def restore_traktor_float_format(serialized: str, nml) -> str:
         + r')="(-?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?)"'
     )
 
-    def _repl(match: "re.Match") -> str:
+    def _repl(match: re.Match[str]) -> str:
         attr, value = match.group(1), match.group(2)
         if attr in VERSION_INT_FLOAT_ATTRS and version >= TRAKTOR4_NML_VERSION:
             return f'{attr}="{int(float(value))}"'
@@ -95,13 +95,13 @@ def format_traktor_layout(serialized: str) -> str:
     # in order from the start of each tag, so a double-quoted value that merely
     # contains name='x' (a comment, a smartlist query) is skipped whole rather
     # than rewritten into a bare '"' inside its own quotes.
-    def _double_quote_attr(match: "re.Match") -> str:
+    def _double_quote_attr(match: re.Match[str]) -> str:
         value = match.group(2)
         if value.startswith("'"):
             value = '"' + value[1:-1].replace('"', "&quot;") + '"'
         return match.group(1) + value
 
-    def _double_quote_tag(match: "re.Match") -> str:
+    def _double_quote_tag(match: re.Match[str]) -> str:
         tag = match.group(0)
         if "'" not in tag:
             return tag
