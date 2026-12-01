@@ -269,15 +269,21 @@ def test_collection_v4_angle_bracket_attributes_roundtrip(tmp_path):
 
 def test_format_traktor_layout_quotes():
     """xsdata's single-quoted values become double-quoted; nothing else does."""
+
     def fmt(s):
         return format_traktor_layout(s).split("\n", 1)[1].rstrip("\n")
 
     # A value containing '"' (the STEMS JSON) is single-quoted by xsdata.
-    assert fmt("<STEMS STEMS='{\"a\":1}'/>") == '<STEMS STEMS="{&quot;a&quot;:1}"></STEMS>'
+    assert (
+        fmt("<STEMS STEMS='{\"a\":1}'/>") == '<STEMS STEMS="{&quot;a&quot;:1}"></STEMS>'
+    )
     # A double-quoted value that merely contains name='x' is left alone.
-    assert fmt("<INFO COMMENT=\"mix key='8A' done\"/>") == "<INFO COMMENT=\"mix key='8A' done\"></INFO>"
+    assert (
+        fmt("<INFO COMMENT=\"mix key='8A' done\"/>")
+        == "<INFO COMMENT=\"mix key='8A' done\"></INFO>"
+    )
     assert fmt("<INFO TITLE=\"Rock 'n' Roll\" COMMENT='say \"hi\"'/>") == (
-        "<INFO TITLE=\"Rock 'n' Roll\" COMMENT=\"say &quot;hi&quot;\"></INFO>"
+        '<INFO TITLE="Rock \'n\' Roll" COMMENT="say &quot;hi&quot;"></INFO>'
     )
     # ">" is unescaped, but only after the tag has been expanded.
     assert fmt('<INFO COMMENT="a &gt; b"/>') == '<INFO COMMENT="a > b"></INFO>'

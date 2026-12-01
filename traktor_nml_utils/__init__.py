@@ -105,7 +105,9 @@ def format_traktor_layout(serialized: str) -> str:
         tag = match.group(0)
         if "'" not in tag:
             return tag
-        return re.sub(r"""(\s[A-Za-z0-9_]+=)("[^"]*"|'[^']*')""", _double_quote_attr, tag)
+        return re.sub(
+            r"""(\s[A-Za-z0-9_]+=)("[^"]*"|'[^']*')""", _double_quote_attr, tag
+        )
 
     # "<" and ">" are still escaped inside values here, so a tag is <...>.
     serialized = re.sub(r"<[A-Za-z0-9_][^<>]*>", _double_quote_tag, serialized)
