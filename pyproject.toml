@@ -9,7 +9,15 @@ description = "Utilities to read and write Traktor NML files"
 readme = "README.md"
 license = "GPL-3.0-only"
 authors = [{ name = "Ingo Weinmann", email = "mail@ingoweinmann.de" }]
-requires-python = ">=3.10"
+requires-python = ">=3.12"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+]
 dependencies = [
     "xsdata>=24.0",
     "typer>=0.12",
@@ -64,7 +72,7 @@ search = "name = \"traktor-nml-utils\"\nversion = \"{current_version}\""
 replace = "name = \"traktor-nml-utils\"\nversion = \"{new_version}\""
 
 [tool.ruff]
-target-version = "py310"
+target-version = "py312"
 # .ipython_*: local scratch files, not part of the package
 extend-exclude = ["traktor_nml_utils/models", ".ipython_*.py"]
 # Apply the excludes also to explicitly passed paths (treefmt, editors)
@@ -72,4 +80,5 @@ force-exclude = true
 
 [tool.ruff.lint]
 # I: import sorting, replaces isort
-extend-select = ["I"]
+# UP: pyupgrade, keeps syntax current for the minimum Python version
+extend-select = ["I", "UP"]
